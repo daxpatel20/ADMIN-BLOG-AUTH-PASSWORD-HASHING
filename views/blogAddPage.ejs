@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Blog | DeskApp</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/css/app-style.css" rel="stylesheet" />
+    <link href="/css/custom.css" rel="stylesheet" />
+</head>
+<body class="bg-theme bg-theme1">
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="brand-box"><img src="/img/logo-icon.png" alt="logo" /><div><h5 class="mb-0">DeskApp</h5><small>Admin Panel</small></div></div>
+            <a class="menu-link" href="/dashboard"><span class="nav-icon-text">🏠</span> Dashboard</a>
+            <a class="menu-link active" href="/blog/add"><span class="nav-icon-text">➕</span> Add Blog</a>
+            <a class="menu-link" href="/blogs"><span class="nav-icon-text">📄</span> View Blogs</a>
+            <a class="menu-link" href="/logout"><span class="nav-icon-text">🚪</span> Logout</a>
+        </aside>
+
+        <main class="admin-content">
+            <h2>Add Blog</h2>
+            <p>Create blog same as authentication reference structure with image upload.</p>
+
+            <div class="form-card mt-4">
+                <% if (error) { %><div class="error-box"><%= error %></div><% } %>
+                <form action="/blog/add" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Blog Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter blog title" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Blog Content</label>
+                        <textarea name="content" class="form-control" rows="6" placeholder="Enter blog content" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Blog Image</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" />
+                    </div>
+                    <button type="submit" class="btn btn-light">Save Blog</button>
+                    <a href="/blogs" class="btn btn-outline-light ml-2">View Blogs</a>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
